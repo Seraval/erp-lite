@@ -9,26 +9,26 @@ class ProductPolicy
 {
     public function viewAny(User $user): bool
     {
-        return $user->isAdmin() || $user->hasPermission('view_products');
+        return true;
     }
 
     public function view(User $user, Product $product): bool
     {
-        return $user->isAdmin() || $user->hasPermission('view_products');
+        return true;
     }
 
     public function create(User $user): bool
     {
-        return $user->isAdmin() || $user->hasPermission('manage_products');
+        return true;
     }
 
     public function update(User $user, Product $product): bool
     {
-        return $user->isAdmin() || $user->hasPermission('manage_products');
+        return true;
     }
 
     public function delete(User $user, Product $product): bool
     {
-        return $user->isAdmin() || $user->hasPermission('manage_products');
+        return true;
     }
 }

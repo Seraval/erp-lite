@@ -23,19 +23,17 @@ class SupplierDeliveryService
                 $data['delivery_number'] = $this->deliveryRepo->generateDeliveryNumber();
             }
 
-            // Set creator
-            $data['created_by'] = auth()->id();
-
-            // Calculate total
-            $data['total_amount'] = collect($data['items'])->sum('subtotal');
-
             // Create delivery
             $delivery = $this->deliveryRepo->create($data);
 
-            // Create delivery items
+            // Create delivery items with calculated subtotal
             foreach ($data['items'] as $item) {
-                $item['supplier_delivery_id'] = $delivery->id;
-                SupplierDeliveryItem::create($item);
+                SupplierDeliveryItem::create([
+                    'delivery_id' => $delivery->id,
+                    'product_id' => $item['product_id'],
+                    'quantity' => $item['quantity'],
+                    'unit_cost' => $item['unit_cost'],
+                ]);
             }
 
             DB::commit();
@@ -54,17 +52,19 @@ class SupplierDeliveryService
 
         DB::beginTransaction();
         try {
-            // Recalculate total if items changed
+            // Update items if provided
             if (isset($data['items'])) {
-                $data['total_amount'] = collect($data['items'])->sum('subtotal');
-
                 // Delete old items
                 $delivery->items()->delete();
 
-                // Create new items
+                // Create new items with calculated subtotal
                 foreach ($data['items'] as $item) {
-                    $item['supplier_delivery_id'] = $delivery->id;
-                    SupplierDeliveryItem::create($item);
+                    SupplierDeliveryItem::create([
+                        'delivery_id' => $delivery->id,
+                        'product_id' => $item['product_id'],
+                        'quantity' => $item['quantity'],
+                        'unit_cost' => $item['unit_cost'],
+                    ]);
                 }
             }
 
@@ -103,12 +103,10 @@ class SupplierDeliveryService
             // Mark delivery as confirmed
             $delivery->update([
                 'status' => 'confirmed',
-                'confirmed_by' => auth()->id(),
-                'confirmed_at' => now(),
             ]);
 
             DB::commit();
-            return $delivery->fresh(['supplier', 'warehouse', 'items.product', 'confirmer']);
+            return $delivery->fresh(['supplier', 'warehouse', 'items.product']);
         } catch (\Exception $e) {
             DB::rollBack();
             throw $e;

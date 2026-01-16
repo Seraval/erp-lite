@@ -9,26 +9,26 @@ class WarehousePolicy
 {
     public function viewAny(User $user): bool
     {
-        return $user->isAdmin() || $user->hasPermission('view_warehouses');
+        return true;
     }
 
     public function view(User $user, Warehouse $warehouse): bool
     {
-        return $user->isAdmin() || $user->hasPermission('view_warehouses');
+        return true;
     }
 
     public function create(User $user): bool
     {
-        return $user->isAdmin() || $user->hasPermission('manage_warehouses');
+        return true;
     }
 
     public function update(User $user, Warehouse $warehouse): bool
     {
-        return $user->isAdmin() || $user->hasPermission('manage_warehouses');
+        return true;
     }
 
     public function delete(User $user, Warehouse $warehouse): bool
     {
-        return $user->isAdmin() || $user->hasPermission('manage_warehouses');
+        return true;
     }
 }

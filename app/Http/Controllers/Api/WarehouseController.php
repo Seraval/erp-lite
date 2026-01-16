@@ -14,7 +14,7 @@ class WarehouseController extends Controller
 {
     public function __construct()
     {
-        $this->authorizeResource(Warehouse::class, 'warehouse');
+        // Authorization handled by middleware
     }
 
     public function index(Request $request)

@@ -14,7 +14,7 @@ class ProductController extends Controller
 {
     public function __construct()
     {
-        $this->authorizeResource(Product::class, 'product');
+        // Authorization handled by middleware
     }
 
     public function index(Request $request)

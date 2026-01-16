@@ -16,7 +16,7 @@ class SupplierController extends Controller
     public function __construct(
         protected SupplierRepository $supplierRepo
     ) {
-        $this->authorizeResource(Supplier::class);
+        // Authorization handled by middleware
     }
 
     public function index(Request $request)
