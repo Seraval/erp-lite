@@ -14,7 +14,9 @@ class SupplierDeliveryRepository
 
     public function paginate(array $filters = [], int $perPage = 25): LengthAwarePaginator
     {
-        $query = $this->model->query()->with(['supplier', 'warehouse', 'creator']);
+        $query = $this->model->query()
+            ->with(['supplier', 'warehouse'])
+            ->withCount('items');
 
         if (!empty($filters['search'])) {
             $search = $filters['search'];
@@ -54,7 +56,7 @@ class SupplierDeliveryRepository
 
     public function findOrFail(int $id): SupplierDelivery
     {
-        return $this->model->with(['supplier', 'warehouse', 'items.product', 'creator', 'confirmer'])->findOrFail($id);
+        return $this->model->with(['supplier', 'warehouse', 'items.product'])->findOrFail($id);
     }
 
     public function create(array $data): SupplierDelivery

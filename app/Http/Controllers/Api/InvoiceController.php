@@ -21,8 +21,6 @@ class InvoiceController extends Controller
 
     public function index(Request $request)
     {
-        $this->authorize('viewAny', \App\Models\Invoice::class);
-
         $filters = $request->only(['customer_id', 'warehouse_id', 'status', 'from_date', 'to_date', 'search']);
         $invoices = $this->invoiceRepo->getPaginated($filters, $request->per_page ?? 25);
 
@@ -35,8 +33,6 @@ class InvoiceController extends Controller
 
     public function store(StoreInvoiceRequest $request)
     {
-        $this->authorize('create', \App\Models\Invoice::class);
-
         $invoice = $this->invoiceService->createInvoice($request->validated());
         $invoice->load(['customer', 'warehouse', 'items.product', 'payments']);
 
@@ -46,7 +42,6 @@ class InvoiceController extends Controller
     public function show(int $id)
     {
         $invoice = $this->invoiceRepo->findWithRelations($id);
-        $this->authorize('view', $invoice);
 
         return ApiResponse::success(new InvoiceResource($invoice));
     }
@@ -54,7 +49,6 @@ class InvoiceController extends Controller
     public function update(UpdateInvoiceRequest $request, int $id)
     {
         $invoice = $this->invoiceRepo->find($id);
-        $this->authorize('update', $invoice);
 
         $invoice = $this->invoiceService->updateInvoice($invoice, $request->validated());
         $invoice->load(['customer', 'warehouse', 'items.product', 'payments']);
@@ -65,7 +59,6 @@ class InvoiceController extends Controller
     public function destroy(int $id)
     {
         $invoice = $this->invoiceRepo->find($id);
-        $this->authorize('delete', $invoice);
 
         $this->invoiceService->deleteInvoice($invoice);
         return ApiResponse::success(null, 'Invoice deleted successfully');

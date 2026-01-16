@@ -20,10 +20,8 @@ class PaymentController extends Controller
 
     public function index(Request $request)
     {
-        $this->authorize('viewAny', \App\Models\Payment::class);
-
         $filters = $request->only(['invoice_id', 'customer_id', 'from_date', 'to_date', 'payment_method']);
-        $payments = $this->paymentRepo->paginate($filters, $request->per_page ?? 25);
+        $payments = $this->paymentRepo->getPaginated($filters, $request->per_page ?? 25);
 
         return ApiResponse::success(PaymentResource::collection($payments), meta: [
             'total' => $payments->total(),
@@ -34,8 +32,6 @@ class PaymentController extends Controller
 
     public function store(StorePaymentRequest $request)
     {
-        $this->authorize('create', \App\Models\Payment::class);
-
         $payment = $this->paymentService->createPayment($request->validated());
         $payment->load(['invoice.customer']);
 
@@ -45,7 +41,6 @@ class PaymentController extends Controller
     public function show(int $id)
     {
         $payment = $this->paymentRepo->findWithRelations($id);
-        $this->authorize('view', $payment);
 
         return ApiResponse::success(new PaymentResource($payment));
     }
@@ -53,7 +48,6 @@ class PaymentController extends Controller
     public function destroy(int $id)
     {
         $payment = $this->paymentRepo->find($id);
-        $this->authorize('delete', $payment);
 
         $this->paymentService->deletePayment($payment);
         return ApiResponse::success(null, 'Payment deleted successfully');

@@ -23,7 +23,6 @@ class StoreSupplierDeliveryRequest extends FormRequest
             'items.*.product_id' => 'required|exists:products,id',
             'items.*.quantity' => 'required|integer|min:1',
             'items.*.unit_cost' => 'required|numeric|min:0',
-            'items.*.subtotal' => 'required|numeric|min:0',
             'items.*.notes' => 'nullable|string',
         ];
     }

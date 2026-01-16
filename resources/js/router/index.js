@@ -44,9 +44,44 @@ const routes = [
         component: () => import('../views/Customers.vue')
       },
       {
+        path: '/quotations',
+        name: 'Quotations',
+        component: () => import('../views/Quotations.vue')
+      },
+      {
+        path: '/quotations/create',
+        name: 'QuotationCreate',
+        component: () => import('../views/QuotationForm.vue')
+      },
+      {
+        path: '/quotations/:id/edit',
+        name: 'QuotationEdit',
+        component: () => import('../views/QuotationForm.vue')
+      },
+      {
         path: '/invoices',
         name: 'Invoices',
         component: () => import('../views/Invoices.vue')
+      },
+      {
+        path: '/invoices/create',
+        name: 'InvoiceCreate',
+        component: () => import('../views/InvoiceForm.vue')
+      },
+      {
+        path: '/invoices/:id/edit',
+        name: 'InvoiceEdit',
+        component: () => import('../views/InvoiceForm.vue')
+      },
+      {
+        path: '/deliveries/create',
+        name: 'DeliveryCreate',
+        component: () => import('../views/DeliveryForm.vue')
+      },
+      {
+        path: '/deliveries/:id',
+        name: 'DeliveryView',
+        component: () => import('../views/DeliveryForm.vue')
       },
       {
         path: '/payments',
@@ -54,9 +89,14 @@ const routes = [
         component: () => import('../views/Payments.vue')
       },
       {
-        path: '/quotations',
-        name: 'Quotations',
-        component: () => import('../views/Quotations.vue')
+        path: '/payments/create',
+        name: 'PaymentCreate',
+        component: () => import('../views/PaymentForm.vue')
+      },
+      {
+        path: '/reports',
+        name: 'Reports',
+        component: () => import('../views/Reports.vue')
       }
     ]
   }

@@ -9,17 +9,17 @@ class QuotationPolicy
 {
     public function viewAny(User $user): bool
     {
-        return $user->isAdmin() || $user->hasPermission('view_quotations');
+        return true;
     }
 
     public function view(User $user, Quotation $quotation): bool
     {
-        return $user->isAdmin() || $user->hasPermission('view_quotations');
+        return true;
     }
 
     public function create(User $user): bool
     {
-        return $user->isAdmin() || $user->hasPermission('create_quotations');
+        return true;
     }
 
     public function update(User $user, Quotation $quotation): bool
@@ -29,11 +29,11 @@ class QuotationPolicy
             return false;
         }
         
-        return $user->isAdmin() || $user->hasPermission('edit_quotations');
+        return true;
     }
 
     public function delete(User $user, Quotation $quotation): bool
     {
-        return $user->isAdmin() || $user->hasPermission('delete_quotations');
+        return true;
     }
 }

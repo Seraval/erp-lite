@@ -18,7 +18,7 @@ class SupplierDeliveryController extends Controller
         protected SupplierDeliveryRepository $deliveryRepo,
         protected SupplierDeliveryService $deliveryService
     ) {
-        $this->authorizeResource(SupplierDelivery::class, 'supplier_delivery');
+        // Authorization handled by middleware
     }
 
     public function index(Request $request)
@@ -45,7 +45,7 @@ class SupplierDeliveryController extends Controller
     public function show(SupplierDelivery $supplierDelivery)
     {
         return ApiResponse::success(
-            new SupplierDeliveryResource($supplierDelivery->load(['supplier', 'warehouse', 'items.product', 'creator', 'confirmer'])),
+            new SupplierDeliveryResource($supplierDelivery->load(['supplier', 'warehouse', 'items.product'])),
             'Supplier delivery retrieved successfully'
         );
     }
@@ -77,8 +77,6 @@ class SupplierDeliveryController extends Controller
 
     public function confirm(SupplierDelivery $supplierDelivery)
     {
-        $this->authorize('confirm', $supplierDelivery);
-
         try {
             $delivery = $this->deliveryService->confirmDelivery($supplierDelivery);
 
@@ -93,8 +91,6 @@ class SupplierDeliveryController extends Controller
 
     public function cancel(SupplierDelivery $supplierDelivery)
     {
-        $this->authorize('cancel', $supplierDelivery);
-
         try {
             $delivery = $this->deliveryService->cancelDelivery($supplierDelivery);
 

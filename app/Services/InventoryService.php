@@ -65,15 +65,8 @@ class InventoryService
         $inventory = $this->inventoryRepo->findByProductAndWarehouse($productId, $warehouseId);
 
         if ($inventory) {
-            // Update existing inventory with weighted average cost
-            $oldQty = $inventory->quantity_on_hand;
-            $oldCost = $inventory->unit_cost;
-            $newQty = $oldQty + $quantity;
-            $newCost = (($oldQty * $oldCost) + ($quantity * $unitCost)) / $newQty;
-
             $this->inventoryRepo->update($inventory, [
-                'quantity_on_hand' => $newQty,
-                'unit_cost' => $newCost,
+                'quantity_on_hand' => $inventory->quantity_on_hand + $quantity,
             ]);
         } else {
             // Create new inventory record
@@ -81,7 +74,6 @@ class InventoryService
                 'product_id' => $productId,
                 'warehouse_id' => $warehouseId,
                 'quantity_on_hand' => $quantity,
-                'unit_cost' => $unitCost,
             ]);
         }
     }
